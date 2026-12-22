@@ -1,5 +1,5 @@
 {% set name = "vcrpy" %}
-{% set version = "9.4.2" %}
+{% set version = "10.0.0" %}
 {% set python_min = "3.11" %}
 
 package:
@@ -8,7 +8,7 @@ package:
 
 source:
   url: https://files.pythonhosted.org/packages/source/{{ name[0] }}/{{ name }}/{{ name }}-{{ version }}.tar.gz
-  sha256: 2ffc051adf50d9a83326c8d365c29929cd6788cef647326b55502b59276d443a
+  sha256: 6a83f2fd75f12fb87758d19cea1e8af91cc59b18b84052f6ae1858db97d06b77
 
 build:
   noarch: python
@@ -18,13 +18,13 @@ build:
 requirements:
   host:
     - python {{ python_min }}
-    - setuptools
+    - setuptools >=61.2
     - pip
 
   run:
     - python >={{ python_min }}
     - pyyaml
-    - wrapt
+    - wrapt >=1.14.0
 
 test:
   requires:
